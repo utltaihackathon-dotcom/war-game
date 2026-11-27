@@ -21,7 +21,8 @@ const nations=[
 const edges={0:[1,2],1:[0],2:[0,3],3:[2,4],4:[3],5:[6,7,8],6:[5,7,9,8],7:[5,6,9,26],8:[5,6],9:[6,7],10:[11,25,27,28],11:[10,13,24,15],12:[24],13:[11,14,15],14:[13,15],15:[11,13,14,16,17],16:[15,17,18],17:[15,16,6,7],18:[16,20,21],19:[20,21],20:[18,19,21],21:[18,19,20],22:[23],23:[22,11,13],24:[11,12],25:[10,26,17],26:[25,7],27:[10,28],28:[27,10],29:[20]};
 let state,selected=0,orderMode=null,logs=[],tutorialIndex=0,worldReady=false,worldFeatures=[];
 const $=id=>document.getElementById(id);
-function log(s){logs.unshift('Turn '+state.turn+' · '+s);logs=logs.slice(0,40);renderNews()}\nfunction renderNews(){const feed=$('newsFeed');if(!feed)return;feed.innerHTML=logs.slice(0,8).map(item=>{const i=item.indexOf(' · ');return '<div class="newsitem"><b>'+(i<0?'DISPATCH':item.slice(0,i))+'</b>'+(i<0?item:item.slice(i+3))+'</div>'}).join('');$('newsEdition').textContent='LIVE · TURN '+state.turn}
+function log(s){logs.unshift('Turn '+state.turn+' · '+s);logs=logs.slice(0,40);renderNews()}
+function renderNews(){const feed=$('newsFeed');if(!feed)return;feed.innerHTML=logs.slice(0,8).map(item=>{const i=item.indexOf(' · ');return '<div class="newsitem"><b>'+(i<0?'DISPATCH':item.slice(0,i))+'</b>'+(i<0?item:item.slice(i+3))+'</div>'}).join('');$('newsEdition').textContent='LIVE · TURN '+state.turn}
 function init(){state={turn:1,gold:120,oil:50,food:80,countries:nations.map(n=>({...n})),over:false,aiMood:'Assessing',tutorialSeen:false};selected=0;orderMode=null;logs=[];log('Your government takes command in Washington.');log('Foreign intelligence reports that every neighboring nation is pursuing its own ambitions.');render()}
 function countryByIso(id){return state.countries.find(c=>String(c.iso)===String(id))}
 function colorFor(c){if(c.owner==='player')return '#d4ad63';return 'hsl('+((c.id*53+31)%360)+' 22% 43%)'}
