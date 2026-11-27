@@ -1,0 +1,11 @@
+{
+  "name": "Iron Dominion — Global Strategy",
+  "short_name": "Iron Dominion",
+  "description": "An offline-ready global strategy game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#091722",
+  "theme_color": "#0a1721",
+  "orientation": "landscape"
+}
